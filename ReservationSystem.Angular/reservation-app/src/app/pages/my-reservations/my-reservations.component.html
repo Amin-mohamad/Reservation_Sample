@@ -1,0 +1,19 @@
+<h2>My Reservations</h2>
+
+<div *ngFor="let r of reservations">
+
+<p>
+Resource: {{r.resourceName}}
+</p>
+
+<p>
+{{r.startTime}} → {{r.endTime}}
+</p>
+
+<button (click)="cancel(r.id)">
+Cancel
+</button>
+
+<hr>
+
+</div>

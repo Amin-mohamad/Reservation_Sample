@@ -1,0 +1,70 @@
+<h2>Resources</h2>
+
+<form (ngSubmit)="onSubmit()" #resourceForm="ngForm">
+  <div>
+    <label>Name:</label>
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="form.name"
+      required
+    />
+  </div>
+
+  <div>
+    <label>Resource Type:</label>
+    <select
+      name="resourceTypeId"
+      [(ngModel)]="form.resourceTypeId"
+      required
+    >
+      <option [ngValue]="1">Room</option>
+      <option [ngValue]="2">Equipment</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Max Concurrent Usage:</label>
+    <input
+      type="number"
+      name="maxConcurrentUsage"
+      [(ngModel)]="form.maxConcurrentUsage"
+      required
+      min="1"
+    />
+  </div>
+
+  <button type="submit" [disabled]="resourceForm.invalid || isSubmitting">
+    Create Resource
+  </button>
+</form>
+
+<hr />
+
+<div *ngIf="resources && resources.length; else noResources">
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Max Concurrent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of resources">
+        <td>{{ r.id }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.resourceTypeName }}</td>
+        <td>{{ r.maxConcurrentUsage }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noResources>
+  <p>No resources found.</p>
+</ng-template>
+
+<p *ngIf="error" style="color:red;">{{ error }}</p>
+<p *ngIf="success" style="color:green;">{{ success }}</p>

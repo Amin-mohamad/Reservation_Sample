@@ -1,0 +1,13 @@
+<h2>Create Reservation</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+<input type="number" placeholder="Resource ID" formControlName="resourceId">
+
+<input type="datetime-local" formControlName="startTime">
+
+<input type="datetime-local" formControlName="endTime">
+
+<button>Create</button>
+
+</form>
